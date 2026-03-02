@@ -107,7 +107,8 @@ Ce graphique permet de mieux comprendre pourquoi ces clients ont un risque élev
 
 ## Conclusion et proposition de rétention
 
-Le modèle présente des performances satisfaisantes et permet d'identifier les clients à risque de churn.
+Le modèle présente des performances satisfaisantes
+
 
 Les clients ayant des contrats mensuels étant les plus exposés au churn, il serait pertinent de mettre en place des actions de relance régulières ou de proposer des offres 
 se dirigeant vers des engagements longue durée.
@@ -117,3 +118,59 @@ Pour les clients disposant de contrats élevés, des offres promotionnelles pour
 Enfin, le développement de nouveaux services pourrait permettre d’améliorer l’expérience client et de renforcer leur fidélité.
 
 # 2 - SPARK MLLIB
+
+J'ai tout simplement refait le meme procéder que SK-LEARN, en suivant les étapes : 
+  - Chargements des données
+  - Analyse de la distribution des churns
+  - Encoder les variables numériques et catégorielles
+  - Entrainnement sur du 70/30
+  - Entrainement sur les 3 models, **Logistic Regression**, **Random Forest**, **Gradient Boosting**, je n'ai cependant pas trouver le moyen de gerer
+  le déséquilibre (weight-balanced)
+
+  Après un calcule des métriques pour chaque modele, on constate un parfait équilibre entre ses derniers
+
+![Tableau de metriques](../figures/metrics_models.png)
+
+
+  On retrouve donc des résultats très peu satisfaisant sur la matrice de confusion
+
+![Matrice de confusion](../figures/matrices_confusions_spark.png)
+
+Suite de quoi j'ai procédé à l'optimisation d'hyperparametres, toujours sur le **Logistic Regression**
+Malheuresement les prédictions en restent inchangées
+
+![Matrice de confusion](../figures/matrice_confusion_spark.png)
+
+# 3 Comparaison SKLEARN vs SPARK MLLIB
+
+*Un tableau de comparaison se trouve en bas du notebook **02_spark_mllib.ipynb**
+
+| Métrique        | Meilleur Modèle                  | Librairie       | Valeur    |
+|-----------------|---------------------------------|----------------|-----------|
+| Accuracy        | RandomForestClassifier           | Spark          | 0.8580    |
+| Precision       | LogisticRegressionClassifier     | Scikit-learn   | 0.8058    |
+| Recall          | RandomForestClassifier           | Spark          | 0.8580    |
+| F1-Score        | GradientBoostingClassifier       | Scikit-learn   | 0.7983    |
+| Time Execution  | LogisticRegressionClassifier     | Scikit-learn   | 0.0400 s  |
+
+
+
+### **Performance** 
+
+L'objectif pour les deux ML était de prédire le maximum de churn, pour ça il a fallut maximiser le recall. 
+
+Il semble que pour les metriques **Accuracy** et **Recall**, **Spark** soit le plus performant avec **Random Forest**
+
+Cependant, **Logistic Regression** est bien plus performant au vu de sa matrice de confusion
+
+Il s'avère également qu'au vu du peu de données à traiter, **SKLEARN** soit plus performant au niveau du temps d'execution
+
+### **Recommandations pour production**
+
+Pour des datasets très volumineux ou pipelines distribués, il est recommandé d'utiliser **Spark**
+
+Il faut évaluer le compromis performance / temps d’exécution.
+
+Surveiller les métriques et ajuster les hyperparamètres ou changer de modèle si le volume de données augmente.
+
+Ne pas se fier uniquement aux metriques, l'utilisation d'une matrice de confusion peut être très utile quand à la decision d'un modele d'entrainement.

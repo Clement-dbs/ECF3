@@ -4,20 +4,23 @@
         "Accuracy": 0.6180785612872692,
         "Precision": 0.8057646423822052,
         "Recall": 0.6180785612872692,
-        "F1-Score": 0.674794794210133
+        "F1-Score": 0.674794794210133,
+        "Time Execution": 0.04
     },
     {
         "Modele": "RandomForestClassifier",
         "Accuracy": 0.8528159015617606,
         "Precision": 0.7917489842843726,
         "Recall": 0.8528159015617606,
-        "F1-Score": 0.7980072322810777
+        "F1-Score": 0.7980072322810777,
+        "Time Execution": 0.18
     },
     {
         "Modele": "GradientBoostingClassifier",
         "Accuracy": 0.8547089446284903,
         "Precision": 0.7992952494410628,
         "Recall": 0.8547089446284903,
-        "F1-Score": 0.7983047207134424
+        "F1-Score": 0.7983047207134424,
+        "Time Execution": 0.73
     }
 ]

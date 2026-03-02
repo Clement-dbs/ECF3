@@ -1,0 +1,18 @@
+[
+    {
+        "Modele": "LogisticRegressionClassifier",
+        "Accuracy": 0.8574987543597409,
+        "Precision": 0.783738949604528,
+        "Recall": 0.8574987543597409,
+        "F1-Score": 0.7931250787300808,
+        "Time Execution": 2.32
+    },
+    {
+        "Modele": "RandomForestClassifier",
+        "Accuracy": 0.8579970104633782,
+        "Precision": 0.7361588699640943,
+        "Recall": 0.8579970104633782,
+        "F1-Score": 0.7924220177087354,
+        "Time Execution": 2.62
+    }
+]
